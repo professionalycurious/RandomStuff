@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angle Over Length — Position Guide (18+)</title>
+<style>
+  :root{
+    --bg:#14111c; --card:#1e1a29; --card2:#262036; --line:#352d4a;
+    --text:#f1edf8; --muted:#a89fbd; --giver:#8b5cf6; --giver2:#6d3fd6;
+    --recv:#f4a3c8; --recv2:#d97aa6; --accent:#c084fc; --prop:#4a4160;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px 90px}
+
+  header{position:sticky;top:0;z-index:5;background:rgba(20,17,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hdr{max-width:980px;margin:0 auto;padding:12px 14px 0}
+  h1{font-size:20px;letter-spacing:.2px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:13px}
+  .tabs{display:flex;gap:4px;margin-top:10px}
+  .tab{padding:8px 12px;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;font-size:14px}
+  .tab.on{color:var(--text);border-color:var(--accent)}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#1a1225;font-weight:600}
+
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:8px 0 12px;align-items:center;flex-wrap:wrap}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .surprise{margin-left:auto;padding:6px 12px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--text)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:880px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;text-align:left;position:relative;transition:transform .12s,border-color .12s}
+  .card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .card svg{width:100%;height:auto;display:block;background:var(--card2);border-radius:10px}
+  .card .nm{font-weight:650;font-size:14px;margin-top:8px;line-height:1.25}
+  .card .num{color:var(--muted);font-weight:500;margin-right:4px}
+  .card .tg{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .heart{position:absolute;top:12px;right:12px;font-size:16px;line-height:1;opacity:.9}
+  .star{position:absolute;top:12px;left:12px;font-size:10.5px;font-weight:700;background:var(--accent);color:#1a1225;padding:2px 6px;border-radius:6px}
+  .empty{color:var(--muted);text-align:center;padding:40px 10px}
+
+  /* sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none}
+  .scrim.on{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:92vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;border-top:1px solid var(--line);transform:translateY(105%);transition:transform .22s ease}
+  .sheet.on{transform:none}
+  @media(min-width:700px){.sheet{left:50%;right:auto;width:640px;margin-left:-320px}}
+  .sheet .in{padding:14px 18px 28px}
+  .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+  .sheet svg{width:100%;height:auto;background:var(--card2);border-radius:12px;display:block}
+  .sh-top{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
+  .sh-top h2{font-size:20px;flex:1}
+  .btn{padding:7px 12px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:13px}
+  .btn.fav.on{background:#3b1f33;border-color:var(--recv2)}
+  .aka{color:var(--muted);font-size:13px}
+  .meters{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:14px 0}
+  .m label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+  .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:3px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--giver),var(--recv))}
+  .box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .box h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin-bottom:6px}
+  .box ol{padding-left:18px}
+  .box li{margin:3px 0}
+  .nav{display:flex;justify-content:space-between;margin-top:14px}
+
+  /* facts */
+  .facts h2{font-size:18px;margin:18px 0 6px}
+  .facts p,.facts li{color:#ddd6ea}
+  .facts ul{padding-left:18px}
+  .facts li{margin:6px 0}
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat b{display:block;font-size:24px;color:var(--accent)}
+  .stat small{color:var(--muted)}
+  .src{font-size:12px;color:var(--muted);margin-top:18px}
+
+  .gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .gate .in{max-width:360px}
+  .gate h2{font-size:22px;margin-bottom:8px}
+  .gate p{color:var(--muted);margin-bottom:18px}
+  .gate .go{background:var(--accent);color:#1a1225;font-weight:700;padding:11px 22px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="in">
+    <h2>18+ only</h2>
+    <p>This is a sexual-wellness guide for consenting adults, with simple illustrated positions.</p>
+    <button class="go" id="enter">I'm 18 or older</button>
+  </div>
+</div>
+
+<header>
+  <div class="hdr">
+    <h1>Angle <span>over</span> Length</h1>
+    <div class="sub">Positions that make every inch count, picked for a 5-inch (average) size</div>
+    <div class="tabs">
+      <button class="tab on" data-tab="all">Positions</button>
+      <button class="tab" data-tab="favs">Favourites</button>
+      <button class="tab" data-tab="facts">Know the facts</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="listView">
+    <div class="chips" id="chips"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--giver)"></i>Giver</span>
+      <span><i class="dot" style="background:var(--recv)"></i>Receiver</span>
+      <button class="surprise" id="surprise">🎲 Surprise me</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="factsView" class="facts" hidden>
+    <h2>5 inches is average, not small</h2>
+    <p>The largest measurement study to date (over 15,000 men, measured by clinicians, not self-reported) put the average erect length at about 13.1 cm, or 5.16 inches. Most men who think they're small are close to average.</p>
+    <div class="stat">
+      <div><b>5.16″</b><small>average erect length (13.12 cm)</small></div>
+      <div><b>~3.8″</b><small>average resting vaginal depth (9.6 cm)</small></div>
+      <div><b>18%</b><small>of women say intercourse alone is enough to orgasm</small></div>
+    </div>
+
+    <h2>Why angle beats length</h2>
+    <ul>
+      <li><b>The first third matters most.</b> Most of the vagina's nerve endings are near the entrance. Depth is a bonus, not the main event.</li>
+      <li><b>The clitoris drives most orgasms.</b> In a large US survey, about 37% of women said they need clitoral stimulation during intercourse to orgasm. Positions that grind or leave hands free often do more than extra length would.</li>
+      <li><b>Tilting the pelvis shortens the distance.</b> A pillow under the hips, knees toward the chest, or an arched back lines things up so more of you reaches further.</li>
+      <li><b>Closing the gap adds length.</b> Belly fat and thighs take up usable length. Positions where the receiver's hips are lifted toward you, or where you're standing, close that gap.</li>
+    </ul>
+
+    <h2>Sensation boosters</h2>
+    <ul>
+      <li><b>Legs together = tighter fit.</b> When the receiver closes or crosses their legs, friction goes up for both of you.</li>
+      <li><b>Grind, don't just thrust.</b> Slow circles and rocking keep you in contact with the clitoris and the sensitive entrance.</li>
+      <li><b>Use your hands or a toy.</b> A small vibrator between you in cowgirl or missionary is one of the easiest upgrades there is.</li>
+      <li><b>Pelvic-floor (Kegel) exercises</b> help firmness and control for both partners.</li>
+      <li><b>A cock ring</b> can keep erections fuller. Remove it within 20–30 minutes, and take it off right away if it hurts or you feel numb.</li>
+      <li><b>Lube and foreplay.</b> More arousal makes everything feel better, and comfort beats depth every time.</li>
+      <li><b>Ask and listen.</b> "Deeper? Slower? Like this?" is the best technique there is.</li>
+    </ul>
+
+    <p class="src">Sources: Veale et al., <i>BJU International</i> 2015 (penis size, n≈15,500); Lloyd et al., <i>BJOG</i> 2005 (vaginal dimensions); Herbenick et al., <i>Journal of Sex &amp; Marital Therapy</i> 2018 (orgasm survey, n≈1,000). This is general information, not medical advice. Deep positions can hit the cervix, so go slowly and stop if anything hurts.</p>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+
+<script>
+/* ---------- Figure drawing ----------
+   Each figure: h head, n neck, p pelvis, a = [[elbow,wrist],[elbow,wrist]] (far, near),
+   l = [[knee,foot],[knee,foot]] (far, near). c: 'g' giver, 'r' receiver. viewBox 120x90.            */
+const COL = { g:['#8b5cf6','#6a3fd1'], r:['#f4a3c8','#d47aa3'] };
+const pt = a => a[0]+','+a[1];
+function limb(a,b,c,col,w){ return `<polyline points="${pt(a)} ${pt(b)} ${pt(c)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; }
+function figure(f){
+  const [main,dark] = COL[f.c];
+  // Poses list one arm [elbow,wrist] and one leg [knee,foot]; derive the far limb with a small offset.
+  const far = (lm, d) => typeof lm[0][0] === 'number' ? [lm.map(q=>[q[0]+d[0], q[1]+d[1]]), lm] : lm;
+  f = Object.assign({}, f, { a: far(f.a, f.farA || [3,-1.5]), l: far(f.l, f.farL || [3,-1.5]) });
+  let s = '';
+  s += limb(f.n, f.a[0][0], f.a[0][1], dark, 6.5);
+  s += limb(f.p, f.l[0][0], f.l[0][1], dark, 7.5);
+  s += `<line x1="${f.n[0]}" y1="${f.n[1]}" x2="${f.p[0]}" y2="${f.p[1]}" stroke="${main}" stroke-width="11" stroke-linecap="round"/>`;
+  s += limb(f.p, f.l[1][0], f.l[1][1], main, 7.5);
+  s += limb(f.n, f.a[1][0], f.a[1][1], main, 6.5);
+  s += `<circle cx="${f.h[0]}" cy="${f.h[1]}" r="6.8" fill="${main}"/>`;
+  return s;
+}
+function prop(p){
+  const c = 'var(--prop)';
+  switch(p.t){
+    case 'bed':    return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="9" rx="3" fill="${c}"/><rect x="${p.x+3}" y="${p.y+9}" width="4" height="${83-p.y-9}" fill="${c}"/><rect x="${p.x+p.w-7}" y="${p.y+9}" width="4" height="${83-p.y-9}" fill="${c}"/>`;
+    case 'pillow': return `<rect x="${p.x-11}" y="${p.y-4}" width="22" height="9" rx="4.5" fill="#7a6a9c"/>`;
+    case 'chair':  return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="5" rx="2" fill="${c}"/><rect x="${p.x+p.w-4}" y="${p.y-30}" width="5" height="35" rx="2" fill="${c}"/><rect x="${p.x+2}" y="${p.y+5}" width="3.5" height="${83-p.y-5}" fill="${c}"/><rect x="${p.x+p.w-4}" y="${p.y+5}" width="3.5" height="${83-p.y-5}" fill="${c}"/>`;
+  }
+  return '';
+}
+function svg(pose){
+  let s = `<svg viewBox="0 8 120 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${pose.name}">`;
+  s += `<line x1="4" y1="83.5" x2="116" y2="83.5" stroke="var(--line)" stroke-width="1.5"/><g transform="translate(14 0)">`;
+  (pose.props||[]).forEach(p=> s += prop(p));
+  pose.figs.forEach(f=> s += figure(f));
+  return s + '</g></svg>';
+}
+
+/* ---------- Data ----------
+   r = ratings 1–5: depth, clit (clitoral contact / hands free), close (intimacy), ease */
+const POSES = [
+{ id:'pillow', name:'Pillow-Lift Missionary', aka:'Missionary with a pillow under the hips', top:true,
+  tags:['deep','intimate','easy'], r:[4,3,5,5],
+  props:[{t:'pillow',x:47,y:76}],
+  figs:[
+   {c:'r',h:[13,73],n:[21,75],p:[46,70],a:[[30,80],[38,80]],l:[[56,55],[70,62]],},
+   {c:'g',h:[21,56],n:[29,61],p:[52,64],a:[[28,70],[26,79]],l:[[66,73],[82,78]]},
+  ],
+  why:'Raising the receiver\'s hips 10–15° lines the vaginal canal up with you, so you go noticeably deeper with the same length. It\'s the single easiest upgrade to plain missionary.',
+  steps:['Receiver lies back with a firm pillow (or two) under the lower back and hips.','Giver kneels or lies between their legs, propped on hands.','Receiver can pull their knees toward their chest for even more depth.'],
+  tip:'A folded pillow is firmer than a flat one. A sex wedge works even better.'},
+
+{ id:'cat', name:'Coital Alignment (CAT)', aka:'Grinding missionary', top:true,
+  tags:['clit','intimate'], r:[1,5,5,3],
+  figs:[
+   {c:'r',h:[16,74],n:[24,75],p:[48,76],a:[[30,66],[22,60]],l:[[64,74],[80,78]]},
+   {c:'g',h:[12,63],n:[20,66],p:[43,69],a:[[14,76],[8,79]],l:[[59,72],[76,74]]},
+  ],
+  why:'This one is about rocking, not thrusting, so length barely matters. The giver\'s pelvis presses on the clitoris the whole time, which makes CAT one of the positions most likely to lead to orgasm from intercourse.',
+  steps:['Start in missionary, then the giver slides 5–8 cm (2–3 in) further up the receiver\'s body.','Keep bodies pressed together. The giver\'s pelvis sits higher than usual.','Move in a slow up-and-down rocking rhythm instead of in and out.'],
+  tip:'Keep the rhythm steady once it\'s working. Consistency matters more than speed.'},
+
+{ id:'shoulders', name:'Legs on Shoulders', aka:'Deep missionary', top:true,
+  tags:['deep'], r:[5,1,3,3],
+  figs:[
+   {c:'g',h:[55,30],n:[54,40],p:[50,64],a:[[60,48],[56,42]],l:[[56,80],[72,81]]},
+   {c:'r',h:[12,74],n:[20,75],p:[44,72],a:[[28,80],[36,81]],l:[[52,56],[58,39]],},
+  ],
+  why:'With legs raised, the receiver\'s canal straightens and shortens. This is one of the deepest positions there is, and for an average size that means full contact.',
+  steps:['Receiver lies on their back near the edge of the bed, or with a pillow under the hips.','Giver kneels upright and rests the receiver\'s ankles on their shoulders.','Lean forward slightly to control the depth.'],
+  tip:'It can reach the cervix, so start slowly. Only one leg up is a gentler variation.'},
+
+{ id:'butterfly', name:'Butterfly', aka:'Edge of the bed', top:true,
+  tags:['deep','easy'], r:[5,3,3,4],
+  props:[{t:'bed',x:2,y:57,w:46}],
+  figs:[
+   {c:'r',h:[9,50],n:[17,52],p:[42,51],a:[[24,44],[30,38]],l:[[54,38],[62,24]]},
+   {c:'g',h:[63,19],n:[62,29],p:[57,52],a:[[60,40],[58,30]],l:[[60,67],[63,82]]},
+  ],
+  why:'Standing gives the giver full hip leverage, and the receiver\'s hips at the edge of a raised bed close any gap. Deep and easy on the knees, and hands are free for the clitoris.',
+  steps:['Receiver lies back with their hips right at the edge of the bed.','Giver stands between their legs, holding or shouldering them.','If the bed is low, stack pillows under the receiver\'s hips to match heights.'],
+  tip:'Height is everything here. A bed or table at the giver\'s hip height works best.'},
+
+{ id:'cowgirl', name:'Cowgirl', aka:'Receiver on top', top:true,
+  tags:['deep','clit','easy'], r:[4,4,4,4],
+  figs:[
+   {c:'g',h:[13,74],n:[21,75],p:[46,76],a:[[34,67],[44,63]],l:[[62,77],[79,78]]},
+   {c:'r',h:[46,31],n:[47,41],p:[49,63],a:[[40,52],[33,63]],l:[[38,77],[54,80]]},
+  ],
+  why:'Gravity and the receiver\'s own weight give full depth, and they control the angle and pace. They can grind forward for clitoral contact.',
+  steps:['Giver lies on their back, legs straight or slightly bent.','Receiver kneels astride and lowers down.','Receiver controls everything: up and down, forward and back, or circles.'],
+  tip:'Rocking forward and back usually beats bouncing. It keeps contact and is gentler on everyone.'},
+
+{ id:'lean', name:'Lean-In Cowgirl', aka:'Chest-to-chest receiver on top',
+  tags:['clit','intimate','easy'], r:[2,5,5,4],
+  figs:[
+   {c:'g',h:[13,74],n:[21,75],p:[46,76],a:[[34,68],[42,62]],l:[[62,77],[79,78]]},
+   {c:'r',h:[17,59],n:[25,63],p:[48,66],a:[[22,73],[14,80]],l:[[44,80],[61,81]]},
+  ],
+  why:'Lying chest to chest turns movement into grinding, with constant pressure on the clitoris. Depth doesn\'t matter here, contact does.',
+  steps:['Start in cowgirl.','Receiver lowers their chest onto the giver\'s, elbows by their head.','Grind with small circles or forward-back slides.'],
+  tip:'The giver can bend their knees and push up a little to add pressure.'},
+
+{ id:'reverse', name:'Reverse Cowgirl (lean forward)', aka:'Receiver on top, facing away',
+  tags:['deep'], r:[4,2,2,3],
+  figs:[
+   {c:'g',h:[13,74],n:[21,75],p:[46,76],a:[[34,80],[28,81]],l:[[62,77],[79,78]]},
+   {c:'r',h:[61,36],n:[57,45],p:[46,64],a:[[64,55],[68,67]],l:[[58,77],[42,80]]},
+  ],
+  why:'When the receiver leans forward, the angle aims toward the front wall of the vagina (the G-spot area), which is close to the entrance. Great sensation without needing extra length.',
+  steps:['Giver lies on their back.','Receiver kneels astride, facing the giver\'s feet.','Lean forward with hands on the giver\'s shins or thighs, and rock.'],
+  tip:'Go slowly. This angle bends the penis, so the receiver should lead the pace.'},
+
+{ id:'doggy', name:'Arched Doggy', aka:'All fours, back arched', top:true,
+  tags:['deep','easy'], r:[4,2,2,4],
+  figs:[
+   {c:'r',h:[14,47],n:[22,53],p:[46,57],a:[[22,66],[21,78]],l:[[46,76],[64,80]]},
+   {c:'g',h:[58,24],n:[57,34],p:[54,58],a:[[58,47],[50,56]],l:[[58,76],[74,80]]},
+  ],
+  why:'When the receiver arches their lower back, the pelvis tips up and gives deep, direct access. The giver\'s hips meet the receiver\'s without belly or thighs in the way.',
+  steps:['Receiver on hands and knees, back arched ("chest down, hips up" a little).','Giver kneels behind and holds the hips.','Pull the hips toward you rather than only pushing in.'],
+  tip:'Reach around, or have the receiver use a hand or a small vibrator for clitoral stimulation.'},
+
+{ id:'chestdown', name:'Chest-Down Doggy', aka:'Ass-up / frog',
+  tags:['deep'], r:[5,2,2,4],
+  figs:[
+   {c:'r',h:[12,73],n:[20,75],p:[44,57],a:[[26,81],[14,81]],l:[[46,77],[62,80]]},
+   {c:'g',h:[56,24],n:[55,34],p:[51,58],a:[[56,47],[47,55]],l:[[56,76],[72,80]]},
+  ],
+  why:'Lowering the chest to the bed raises the hips to their highest point, giving one of the deepest angles possible. Ideal when you want maximum reach.',
+  steps:['From all fours, receiver lowers their chest and head onto a pillow.','Hips stay high. Knees can spread wider for more depth.','Giver kneels upright behind.'],
+  tip:'A pillow under the receiver\'s chest makes it comfortable for longer.'},
+
+{ id:'standdog', name:'Bent Over the Bed', aka:'Standing doggy',
+  tags:['deep','easy'], r:[4,2,2,4],
+  props:[{t:'bed',x:2,y:57,w:40}],
+  figs:[
+   {c:'r',h:[15,49],n:[23,51],p:[46,50],a:[[28,55],[20,55]],l:[[48,66],[50,82]]},
+   {c:'g',h:[62,17],n:[61,27],p:[56,50],a:[[58,38],[50,46]],l:[[60,66],[64,82]]},
+  ],
+  why:'Standing lets the giver use full hip movement, and the receiver can lower their chest onto the bed to tilt the hips up. Easy to get into and deep.',
+  steps:['Receiver stands and bends forward over the bed, chest resting on it.','Giver stands behind and holds the hips.','Receiver can rise on tiptoes or the giver can bend their knees to match heights.'],
+  tip:'Bending the knees slightly lets the giver change the angle a lot.'},
+
+{ id:'spoon', name:'Knees-Up Spooning', aka:'Side-lying',
+  tags:['clit','intimate','easy'], r:[3,4,5,5],
+  props:[{t:'bed',x:2,y:72,w:86}],
+  figs:[
+   {c:'g',h:[12,57],n:[20,60],p:[46,63],a:[[30,58],[42,52]],l:[[62,57],[74,65]]},
+   {c:'r',h:[16,50],n:[24,53],p:[46,56],a:[[22,44],[14,41]],l:[[60,46],[72,55]]},
+  ],
+  why:'Plain spooning is shallow, but when the receiver pulls their knees up toward their chest, the angle opens up. The giver\'s top hand is free for the clitoris. Relaxed and close.',
+  steps:['Both lie on their sides, giver behind.','Receiver draws their knees up toward their chest.','Giver wraps an arm around, with a hand free to touch.'],
+  tip:'Great for slow, lazy mornings or when you\'re both tired.'},
+
+{ id:'lotus', name:'Lotus', aka:'Seated, face to face',
+  tags:['clit','intimate'], r:[3,4,5,3],
+  figs:[
+   {c:'g',h:[42,38],n:[42,48],p:[42,73],a:[[54,52],[60,45]],l:[[60,74],[50,80]]},
+   {c:'r',h:[56,31],n:[55,41],p:[50,65],a:[[46,44],[38,48]],l:[[34,62],[30,74]]},
+  ],
+  why:'Sitting face to face, bodies pressed together, turns movement into grinding. The receiver controls depth and you get lots of eye contact and kissing.',
+  steps:['Giver sits cross-legged.','Receiver sits on their lap facing them and wraps their legs around the giver\'s back.','Rock together, holding each other close.'],
+  tip:'Lean back on your hands for a deeper angle, then come back close to grind.'},
+
+{ id:'closed', name:'Closed-Legs Missionary', aka:'Legs together',
+  tags:['clit','intimate','easy'], r:[2,4,4,4],
+  figs:[
+   {c:'r',h:[13,73],n:[21,75],p:[45,76],a:[[30,80],[38,80]],l:[[62,77],[80,78]]},
+   {c:'g',h:[19,56],n:[27,60],p:[49,67],a:[[26,70],[24,79]],l:[[62,79],[78,81]]},
+  ],
+  why:'With the receiver\'s legs together and the giver straddling them, the fit gets much tighter. You trade a little depth for a lot more friction and sensation, for both of you.',
+  steps:['Start in missionary, then the receiver straightens and closes their legs.','Giver moves their knees to the outside of the receiver\'s legs.','Use short, slow strokes.'],
+  tip:'The receiver can cross their ankles for an even tighter fit.'},
+
+{ id:'chair', name:'Lap Chair', aka:'Seated, receiver facing away',
+  tags:['clit','easy'], r:[3,4,3,4],
+  props:[{t:'chair',x:42,y:58,w:26}],
+  figs:[
+   {c:'g',h:[63,22],n:[62,32],p:[60,55],a:[[52,42],[44,43]],l:[[42,56],[42,82]]},
+   {c:'r',h:[43,18],n:[45,28],p:[51,50],a:[[38,42],[34,55]],l:[[34,60],[30,81]]},
+  ],
+  why:'The receiver controls depth and pace with their feet on the floor, and both people have their hands free for touching.',
+  steps:['Giver sits on a sturdy chair without arms.','Receiver sits on the giver\'s lap facing away, feet planted.','Receiver lifts and lowers or grinds; the giver\'s hands roam.'],
+  tip:'Use a stable chair. Facing each other is an equally good variation.'},
+
+{ id:'anvil', name:'Knees to Chest', aka:'Anvil / folded missionary',
+  tags:['deep','intimate'], r:[5,1,4,3],
+  figs:[
+   {c:'g',h:[44,32],n:[48,40],p:[56,62],a:[[38,48],[30,58]],l:[[62,79],[78,81]]},
+   {c:'r',h:[12,74],n:[20,75],p:[44,74],a:[[28,80],[36,81]],l:[[38,57],[52,45]]},
+  ],
+  why:'Knees pressed to the chest makes the vaginal canal as short as it gets, and the giver leaning in adds even more depth. Still face to face.',
+  steps:['Receiver lies back and pulls their knees to their chest.','Giver kneels and leans forward, supporting the receiver\'s legs with their chest or shoulders.','Move slowly and watch for comfort.'],
+  tip:'This is very deep, so check in. A pillow under the hips makes it easier to hold.'},
+];
+
+const FILTERS = [
+  ['top','Best for 5″'], ['all','All'], ['deep','Max depth'], ['clit','Her pleasure'], ['intimate','Intimate'], ['easy','Easy']
+];
+const METERS = ['Depth','Clitoral contact','Intimacy','Ease'];
+
+/* ---------- State ---------- */
+let favs = new Set(JSON.parse(localStorage.getItem('aol_favs')||'[]'));
+let filter = 'top', tab = 'all', current = null, visible = [];
+const $ = s => document.querySelector(s);
+const saveFavs = () => localStorage.setItem('aol_favs', JSON.stringify([...favs]));
+
+function renderChips(){
+  $('#chips').innerHTML = FILTERS.map(([k,l]) => `<button class="chip ${k===filter?'on':''}" data-f="${k}">${l}</button>`).join('');
+}
+function list(){
+  if(tab==='favs') return POSES.filter(p=>favs.has(p.id));
+  if(filter==='all') return POSES;
+  if(filter==='top') return POSES.filter(p=>p.top);
+  return POSES.filter(p=>p.tags.includes(filter));
+}
+const tagText = p => p.tags.map(t=>({deep:'Deep',clit:'Clit contact',intimate:'Intimate',easy:'Easy'}[t])).join(' · ');
+function renderGrid(){
+  visible = list();
+  const g = $('#grid');
+  if(!visible.length){ g.innerHTML = `<div class="empty" style="grid-column:1/-1">${tab==='favs'?'No favourites yet. Tap ♡ on any position to save it here.':'Nothing here.'}</div>`; return; }
+  g.innerHTML = visible.map(p => `
+    <button class="card" data-id="${p.id}">
+      ${svg(p)}
+      ${p.top?'<span class="star">5″ PICK</span>':''}
+      <span class="heart">${favs.has(p.id)?'❤️':''}</span>
+      <div class="nm"><span class="num">${POSES.indexOf(p)+1}</span>${p.name}</div>
+      <div class="tg">${tagText(p)}</div>
+    </button>`).join('');
+}
+function openSheet(id){
+  const p = POSES.find(x=>x.id===id); current = id;
+  const i = visible.findIndex(x=>x.id===id);
+  $('#sheetIn').innerHTML = `
+    <div class="grab"></div>
+    ${svg(p)}
+    <div class="sh-top">
+      <h2>${p.name}</h2>
+      <button class="btn fav ${favs.has(id)?'on':''}" id="favBtn">${favs.has(id)?'❤️ Saved':'♡ Save'}</button>
+    </div>
+    <div class="aka">${p.aka}</div>
+    <div class="meters">${p.r.map((v,k)=>`<div class="m"><label>${METERS[k]}<span>${v}/5</span></label><div class="bar"><i style="width:${v*20}%"></i></div></div>`).join('')}</div>
+    <div class="box"><h3>Why it works at 5″</h3><p>${p.why}</p></div>
+    <div class="box"><h3>How to</h3><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    <div class="box"><h3>Pro tip</h3><p>${p.tip}</p></div>
+    <div class="nav">
+      <button class="btn" id="prev" ${i<=0?'disabled style="opacity:.4"':''}>← Prev</button>
+      <button class="btn" id="close">Close</button>
+      <button class="btn" id="next" ${i<0||i>=visible.length-1?'disabled style="opacity:.4"':''}>Next →</button>
+    </div>`;
+  $('#scrim').classList.add('on'); $('#sheet').classList.add('on');
+  $('#favBtn').onclick = () => { favs.has(id)?favs.delete(id):favs.add(id); saveFavs(); renderGrid(); openSheet(id); };
+  $('#close').onclick = closeSheet;
+  $('#prev').onclick = () => i>0 && openSheet(visible[i-1].id);
+  $('#next').onclick = () => i<visible.length-1 && openSheet(visible[i+1].id);
+}
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); current=null; }
+
+/* ---------- Events ---------- */
+$('#chips').onclick = e => { const b=e.target.closest('.chip'); if(!b) return; filter=b.dataset.f; renderChips(); renderGrid(); };
+$('#grid').onclick = e => { const c=e.target.closest('.card'); if(c) openSheet(c.dataset.id); };
+$('#scrim').onclick = closeSheet;
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeSheet(); });
+$('#surprise').onclick = () => { const pool = visible.length?visible:POSES; openSheet(pool[Math.floor(Math.random()*pool.length)].id); };
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===t));
+  tab = t.dataset.tab;
+  $('#listView').hidden = tab==='facts'; $('#factsView').hidden = tab!=='facts';
+  $('#chips').style.display = tab==='favs' ? 'none' : '';
+  renderGrid(); window.scrollTo(0,0);
+});
+if(localStorage.getItem('aol_18')) $('#gate').remove();
+$('#enter').onclick = () => { localStorage.setItem('aol_18','1'); $('#gate').remove(); };
+
+renderChips(); renderGrid();
+</script>
+</body>
+</html>
