@@ -2,7 +2,11 @@ name: Build APK
 
 on:
   push:
+    branches: [claude-jarvis]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -29,3 +33,12 @@ jobs:
         with:
           name: Jarvis-Claude-apk
           path: Jarvis-Claude.apk
+
+      - name: Publish APK to the claude-jarvis-apk branch
+        run: |
+          mkdir pub && cp Jarvis-Claude.apk pub/ && cd pub
+          git init -q -b claude-jarvis-apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -q -m "APK built from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}" claude-jarvis-apk
